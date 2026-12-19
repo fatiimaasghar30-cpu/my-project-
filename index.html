@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Subhan</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f3e8f6, #e6d3eb, #fdf6fc);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      color: #4a2c50;
+    }
+
+    .card-container {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(106, 61, 114, 0.2);
+      padding: 28px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #e2c9ea;
+    }
+
+    /* Background photo for Cover Page (Page 0) */
+    .card-container.cover-mode {
+      background: linear-gradient(rgba(45, 28, 52, 0.62), rgba(45, 28, 52, 0.72)), url('bg.jpg') center/cover no-repeat;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .card-container.cover-mode h1,
+    .card-container.cover-mode p {
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      color: #6b3b75;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: #7c4887;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #5c3d62;
+      margin-bottom: 12px;
+    }
+
+    .arabic {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #6b3b75;
+      direction: rtl;
+      margin: 12px 0 6px;
+      font-family: 'Traditional Arabic', 'Amiri', serif;
+    }
+
+    .translation {
+      font-style: italic;
+      font-size: 0.92rem;
+      color: #825d8a;
+      margin-bottom: 15px;
+    }
+
+    /* Customized Gym Cake & Candle */
+    .gym-cake-wrapper {
+      margin: 22px auto 18px;
+      position: relative;
+      width: 200px;
+      height: 175px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .candle {
+      width: 14px;
+      height: 40px;
+      background: linear-gradient(to right, #d6b1e0, #f4e6f7, #d6b1e0);
+      border-radius: 5px 5px 0 0;
+      position: relative;
+      z-index: 4;
+      margin-bottom: -2px;
+    }
+
+    .flame {
+      width: 16px;
+      height: 25px;
+      background: radial-gradient(circle at 50% 70%, #fff7b2, #ff9f1c, #e71d36);
+      border-radius: 50% 50% 20% 20%;
+      position: absolute;
+      top: -25px;
+      left: -1px;
+      animation: flicker 0.4s infinite alternate;
+      box-shadow: 0 0 18px rgba(255, 170, 0, 0.85);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .flame.blown {
+      opacity: 0;
+      transform: scale(0.2) translateY(-10px);
+    }
+
+    @keyframes flicker {
+      from { transform: rotate(-3deg) scale(1); }
+      to { transform: rotate(3deg) scale(1.06); }
+    }
+
+    /* Dumbbell Topper */
+    .dumbbell-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: -4px;
+      z-index: 3;
+    }
+
+    .db-plate {
+      width: 14px;
+      height: 26px;
+      background: #2b2d34;
+      border: 2px solid #595d69;
+      border-radius: 4px;
+    }
+
+    .db-plate.small {
+      width: 9px;
+      height: 18px;
+      background: #3d404a;
+      border-radius: 3px;
+    }
+
+    .db-bar {
+      width: 44px;
+      height: 6px;
+      background: linear-gradient(to bottom, #e5e7eb, #9ca3af);
+    }
+
+    /* Cake Tiers */
+    .cake-tier-top {
+      width: 120px;
+      height: 36px;
+      background: linear-gradient(to right, #3a3442, #52475e, #3a3442);
+      border-radius: 10px 10px 0 0;
+      border-top: 6px solid #d6b1e0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #f3e8f6;
+      z-index: 2;
+    }
+
+    .cake-tier-bottom {
+      width: 168px;
+      height: 48px;
+      background: linear-gradient(to right, #231f28, #383140, #231f28);
+      border-radius: 8px 8px 12px 12px;
+      border-top: 7px solid #b589c4;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 10px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      z-index: 2;
+    }
+
+    .plate-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #17151b;
+      border: 2px solid #9ca3af;
+      color: #e5e7eb;
+      font-size: 0.58rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cake-board {
+      width: 190px;
+      height: 8px;
+      background: #d6b1e0;
+      border-radius: 10px;
+      margin-top: -1px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .photo-box {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 12px 0;
+      box-shadow: 0 6px 15px rgba(106, 61, 114, 0.12);
+      border: 3px solid #f2e4f6;
+      background: #faf5fc;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .gallery-grid .photo-box {
+      margin: 0;
+    }
+
+    .wish-box {
+      background: #faf3fc;
+      border: 1px dashed #b98dc5;
+      border-radius: 16px;
+      padding: 18px 15px;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: linear-gradient(135deg, #9b6aa8, #7b4a88);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 5px 12px rgba(123, 74, 136, 0.28);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 16px rgba(123, 74, 136, 0.38);
+    }
+
+    button.secondary {
+      background: #ead9f0;
+      color: #5c3366;
+      box-shadow: none;
+    }
+
+    .step-indicator {
+      font-size: 0.8rem;
+      color: #9e7ba6;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-container cover-mode" id="cardContainer">
+
+    <!-- COVER PAGE: GYM CAKE + CANDLE BLOW + BG.JPG -->
+    <div class="page active" id="page0">
+      <h1>Happy Birthday Subhan🫀💪</h1>
+      <p>Make a wish and blow the candle to open your special card ✨</p>
+
+      <div class="gym-cake-wrapper">
+        <div class="candle">
+          <div class="flame" id="flame"></div>
+        </div>
+        <div class="dumbbell-top">
+          <div class="db-plate"></div>
+          <div class="db-plate small"></div>
+          <div class="db-bar"></div>
+          <div class="db-plate small"></div>
+          <div class="db-plate"></div>
+        </div>
+        <div class="cake-tier-top">GYM KING</div>
+        <div class="cake-tier-bottom">
+          <div class="plate-badge">74kg</div>
+          <div class="plate-badge">💪</div>
+          <div class="plate-badge">48kg</div>
+        </div>
+        <div class="cake-board"></div>
+      </div>
+
+      <div class="btn-row">
+        <button id="blowBtn" onclick="blowCandle()">Blow the Candle 🎂</button>
+      </div>
+    </div>
+
+    <!-- PAGE 1: FIRST MEETUP + AYAT -->
+    <div class="page" id="page1">
+      <h2>Our First Meetup ✨</h2>
+      <div class="arabic">وَخَلَقْنَاكُمْ أَزْوَاجًا</div>
+      <div class="translation">"And We created you in pairs." (78:8)</div>
+
+      <div class="photo-box">
+        <img src="meetup1.jpg" alt="Our First Meetup">
+      </div>
+
+      <p>
+        From the very first time we met, my heart knew you were the one Allah wrote in my naseeb. 
+
+        Thank you for coming into my life and making everything feel so calm and complete🥹♥️
+      </p>
+
+      <div class="btn-row">
+        <button class="secondary" onclick="showPage(0)">Back</button>
+        <button onclick="showPage(2)">Next Page</button>
+      </div>
+      <div class="step-indicator">1 / 6</div>
+    </div>
+
+    <!-- PAGE 2: SECOND MEETUP + BLESSINGS -->
+    <div class="page" id="page2">
+      <h2>Our Second Meetup 🌸</h2>
+
+      <div class="photo-box">
+        <img src="meetup2.jpg" alt="Our Second Meetup">
+      </div>
+
+      <p>
+        May Allah always bless us with barakah, love, understanding, and endless smiles. 🤲♥️
+        May every step we take together lead us closer to goodness, peace, and Jannah💞Ameen.
+      </p>
+
+      <div class="btn-row">
+        <button class="secondary" onclick="showPage(1)">Back</button>
+        <button onclick="showPage(3)">Next Page</button>
+      </div>
+      <div class="step-indicator">2 / 6</div>
+    </div>
+
+    <!-- PAGE 3: SUBHAN'S GALLERY (6 PICS) -->
+    <div class="page" id="page3">
+      <h2>My Favorite Person 🖤</h2>
+      <p>Some of my favorite pictures of you that always make me smile😊</p>
+
+      <div class="gallery-grid">
+        <div class="photo-box"><img src="subhan1.jpg" alt="Subhan Pic 1"></div>
+        <div class="photo-box"><img src="subhan2.jpg" alt="Subhan Pic 2"></div>
+        <div class="photo-box"><img src="subhan3.jpg" alt="Subhan Pic 3"></div>
+        <div class="photo-box"><img src="subhan4.jpg" alt="Subhan Pic 4"></div>
+        <div class="photo-box"><img src="subhan5.jpg" alt="Subhan Pic 5"></div>
+        <div class="photo-box"><img src="subhan6.jpg" alt="Subhan Pic 6"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="secondary" onclick="showPage(2)">Back</button>
+        <button onclick="showPage(4)">Next Page</button>
+      </div>
+      <div class="step-indicator">3 / 6</div>
+    </div>
+
+    <!-- PAGE 4: FIRST REQUEST & CHATS -->
+    <div class="page" id="page4">
+      <h2>Where It All Began 💬</h2>
+      <p>Our first request & special chats I'll always keep close to my heart. 🤍</p>
+
+      <div class="photo-box">
+        <img src="first_request.jpg" alt="First Request Memory">
+      </div>
+      <div class="photo-box">
+        <img src="chat.jpg" alt="Special Chat 1">
+      </div>
+      <div class="photo-box">
+        <img src="chat1.jpg" alt="Special Chat 2">
+      </div>
+
+      <div class="btn-row">
+        <button class="secondary" onclick="showPage(3)">Back</button>
+        <button onclick="showPage(5)">Next Page</button>
+      </div>
+      <div class="step-indicator">4 / 6</div>
+    </div>
+
+    <!-- PAGE 5: SPECIAL PHOTO & MEMORIES.PNG -->
+    <div class="page" id="page5">
+      <h2>Precious Memories 🥰</h2>
+      <p>Har pal jo apky saath guzra hai, woh meri zindagi ki sab se khoobsurat yaad hai🫂♥️
+</p>
+
+      <div class="photo-box">
+        <img src="img.jpg" alt="Special Moment">
+      </div>
+
+      <div class="photo-box">
+        <img src="memories.png" alt="Our Memories">
+      </div>
+
+      <p>
+        From silly laughs to quiet moments, thank you for filling my days with warmth and happiness🌸
+
+        May we keep making a million more memories together! 🤲💖 InshAllah 🫶🏻
+      </p>
+
+      <div class="btn-row">
+        <button class="secondary" onclick="showPage(4)">Back</button>
+        <button onclick="showPage(6)">Read Birthday Wish</button>
+      </div>
+      <div class="step-indicator">5 / 6</div>
+    </div>
+
+    <!-- PAGE 6: WISH PAGE FOR SUBHAN -->
+    <div class="page" id="page6">
+      <h1>Happy Birthday, Subhan 🎂🕯️</h1>
+      <div class="wish-box">
+        <p><strong>Dear Subhan,</strong></p>
+        <p>
+          Happy Birthday to the person who means the world to me♥️🌍. I pray that Allah fills your life with good health, success, strength, happiness, and peace in everything you do🤲
+        </p>
+        <p>
+          Thank you for your kindness, your patience, and for always being there for me.
+          I can't wait to celebrate many more birthdays together and start our forever soon🙈💍 
+ <p>
+Dua hai k Allah apko lambi umar, be-panah sehat, kamyabi aur itne strong biceps de ke ap gym ke heavy weights se zyada aaram se mere saare nakhre aur shopping bags utha sako! 😂💪🛍️
+
+        </p>
+        <p style="margin-top: 12px; margin-bottom: 0; text-align: right;">
+          <strong>— Always yours, Fatima♥️🫂
+ <p>
+Ur Shazadii🙈
+</strong>
+        </p>
+      </div>
+
+      <div class="btn-row">
+        <button class="secondary" onclick="showPage(5)">Back</button>
+        <button onclick="resetCard()">Replay Card</button>
+      </div>
+      <div class="step-indicator">6 / 6</div>
+    </div>
+
+  </div>
+
+  <script>
+    function blowCandle() {
+      const flame = document.getElementById('flame');
+      const btn = document.getElementById('blowBtn');
+      flame.classList.add('blown');
+      btn.innerText = 'Opening your card... ✨';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        showPage(1);
+        btn.disabled = false;
+        btn.innerText = 'Blow the Candle 🎂';
+      }, 900);
+    }
+
+    function showPage(pageNumber) {
+      const pages = document.querySelectorAll('.page');
+      const container = document.getElementById('cardContainer');
+      pages.forEach(p => p.classList.remove('active'));
+      document.getElementById('page' + pageNumber).classList.add('active');
+
+      if (pageNumber === 0) {
+        container.classList.add('cover-mode');
+      } else {
+        container.classList.remove('cover-mode');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetCard() {
+      document.getElementById('flame').classList.remove('blown');
+      showPage(0);
+    }
+  </script>
+
+</body>
+</html>
